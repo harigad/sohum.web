@@ -9,6 +9,10 @@
       "destination": "/studio.html"
     },
     {
+      "source": "/dashboard",
+      "destination": "/dashboard/index.html"
+    },
+    {
       "source": "/founding/:member",
       "destination": "/api/founding-page?member=:member"
     }

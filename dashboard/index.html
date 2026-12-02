@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SO HUM Sound Studio</title>
+    <meta name="description" content="Shape a singing bowl's voice: bell strikes, ringing partials and slow swelling tones, previewed in your browser and streamed to SO HUM bases." />
+    <meta name="theme-color" content="#14110e" />
+    <!-- Where the stream server runs. Empty = this site's own address (the local test server).
+         For the published site, set the always-on stream host, e.g. https://stream.sohum.studio -->
+    <meta name="sohum-stream-server" content="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/dashboard/sound.css" />
+  </head>
+  <body>
+    <header class="ss-nav">
+      <a href="/" class="wordmark" aria-label="SO HUM home">SO&nbsp;HUM</a>
+      <span class="ss-nav-title">Sound Studio</span>
+    </header>
+
+    <main class="ss">
+      <section class="ss-intro">
+        <div>
+          <p class="kicker">Sound Studio</p>
+          <h1>Shape a bowl's <em>voice</em></h1>
+          <p class="lede">Strike the bowl, choose how each partial rings, and draw slow tones that swell under it.
+            Listen here, save the loop as a file, or stream it to SO HUM bases on the network.</p>
+        </div>
+        <label class="ss-name">Sound name <input id="docName" type="text" maxlength="40" spellcheck="false" /></label>
+      </section>
+
+      <!-- Actions -->
+      <section class="ss-bar" aria-label="Listen, save and stream">
+        <div class="ss-group">
+          <button id="preview" class="btn primary" type="button"><span class="ico">▶</span> Preview</button>
+          <span class="pill" id="peak" title="Loudest moment of the loop">Peak –</span>
+        </div>
+        <div class="ss-group">
+          <label class="field">Save <input id="wavLoops" type="number" min="1" max="30" step="1" value="1" /> loops</label>
+          <button id="saveWav" class="btn" type="button">Save as WAV</button>
+          <span class="note" id="wavInfo"></span>
+        </div>
+        <div class="ss-group">
+          <button id="stream" class="switch" type="button" role="switch" aria-checked="false"><span class="knob"></span><span class="lbl">Stream off</span></button>
+          <span class="note" id="streamNote">Streams this sound to every listener and SO HUM base that joins.</span>
+        </div>
+      </section>
+      <section class="ss-stream" id="streamPanel" hidden aria-live="polite"></section>
+      <p class="ss-msg" id="msg" role="status"></p>
+
+      <!-- Graph -->
+      <section class="ss-graph-wrap" aria-label="Sound over time">
+        <aside class="ss-guide" id="guide">
+          <h2 class="h-small">Graph guide</h2>
+          <div class="guide-settings">
+            <label class="field">Total time <input id="loopLen" type="number" min="1" max="600" step="0.5" /> s</label>
+            <div class="zoom">
+              <span>Zoom</span>
+              <button class="btn tiny" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+              <input id="zoom" type="range" min="1" max="16" step="0.25" value="1" aria-label="Horizontal zoom" />
+              <button class="btn tiny" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+              <button class="btn tiny" id="zoomFit" type="button">Fit</button>
+            </div>
+          </div>
+          <ul class="guide-list" id="guideList"></ul>
+          <p class="guide-foot">Levels are % of the bowl's full tone; dots go up to 200 %. The grey area is what reaches the amplifier,
+            in % of its safe limit. The <span class="red">red dotted line</span> is that limit: anything louder is turned down as a whole.</p>
+        </aside>
+
+        <div class="ss-graph">
+          <div class="graph-head">
+            <span><b>Bell strikes</b> drag to move · double-click empty space to add, a strike to remove</span>
+            <span><b>Dots</b> drag the editing tone's dots · double-click to add or remove</span>
+          </div>
+          <div class="graph-body">
+            <svg class="yaxis" id="yaxis" aria-hidden="true"></svg>
+            <div class="scroll" id="scroll">
+              <svg id="lane" class="lane" role="img" aria-label="Bell strikes along the loop"></svg>
+              <svg id="plot" class="plot" role="img" aria-label="Level of every frequency and the output over the loop"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Strikes -->
+      <section class="ss-cards-wrap" aria-labelledby="strikesTitle">
+        <div class="cards-head">
+          <h2 id="strikesTitle">Bell strikes</h2>
+          <p>Each strike rings its own list of partials. Set each one's frequency, level and decay.</p>
+        </div>
+        <div class="cards" id="strikes"></div>
+      </section>
+
+      <!-- Tones -->
+      <section class="ss-cards-wrap" aria-labelledby="tonesTitle">
+        <div class="cards-head">
+          <h2 id="tonesTitle">Continuous tones</h2>
+          <p>Slow tones that swell and fade. Pick one to edit its dots on the graph.</p>
+        </div>
+        <div class="cards" id="tones"></div>
+      </section>
+
+      <footer class="ss-foot">
+        <button id="reset" class="btn ghost" type="button">Reset to the default sound</button>
+        <span>Your edits stay in this browser.</span>
+      </footer>
+    </main>
+
+    <script src="/dashboard/engine.js"></script>
+    <script src="/dashboard/app.js"></script>
+  </body>
+</html>
